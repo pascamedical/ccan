@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Network Analysis - CCAN Research</title>
+    <link rel="stylesheet" href="analysis2.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.1/plotly.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="dashboard">
+        <section class="header">
+            <h1>Neural Network Analysis Dashboard</h1>
+            <p>Real-time visualization of cognitive processes and neural patterns</p>
+        </section>
+
+        <div class="dashboard-grid">
+            <!-- Neural Network Activation Patterns -->
+            <div class="chart-card">
+                <h2>Neural Network Activation Patterns</h2>
+                <div class="chart-container">
+                    <canvas id="activationChart"></canvas>
+                </div>
+                <div class="chart-legend">
+                    <span class="legend-item">Frontal Lobe</span>
+                    <span class="legend-item">Temporal Lobe</span>
+                    <span class="legend-item">Parietal Lobe</span>
+                </div>
+            </div>
+
+            <!-- Memory Formation Mechanisms -->
+            <div class="chart-card">
+                <h2>Memory Formation Process</h2>
+                <div class="chart-container">
+                    <div id="memoryFormationChart"></div>
+                </div>
+                <div class="data-metrics">
+                    <div class="metric">
+                        <span class="metric-value">87%</span>
+                        <span class="metric-label">Formation Rate</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value">92%</span>
+                        <span class="metric-label">Retention</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attention Processing Studies -->
+            <div class="chart-card">
+                <h2>Attention Processing Analysis</h2>
+                <div class="chart-container">
+                    <canvas id="attentionChart"></canvas>
+                </div>
+                <div class="study-metrics">
+                    <div class="metric">
+                        <span class="metric-title">Response Time</span>
+                        <span class="metric-value">245ms</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-title">Accuracy</span>
+                        <span class="metric-value">94.5%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decision-making Pathways -->
+            <div class="chart-card">
+                <h2>Decision-making Pathway Analysis</h2>
+                <div class="chart-container">
+                    <div id="decisionPathwayChart"></div>
+                </div>
+                <div class="pathway-legend">
+                    <div class="legend-item">
+                        <span class="color-dot cognitive"></span>
+                        <span>Cognitive Processing</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="color-dot emotional"></span>
+                        <span>Emotional Response</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Neural Network Activation Chart
+        const activationCtx = document.getElementById('activationChart').getContext('2d');
+        new Chart(activationCtx, {
+            type: 'line',
+            data: {
+                labels: ['0s', '2s', '4s', '6s', '8s', '10s'],
+                datasets: [{
+                    label: 'Frontal Lobe',
+                    data: [65, 75, 70, 80, 75, 85],
+                    borderColor: '#2196f3'
+                }, {
+                    label: 'Temporal Lobe',
+                    data: [55, 65, 75, 70, 80, 75],
+                    borderColor: '#4caf50'
+                }, {
+                    label: 'Parietal Lobe',
+                    data: [70, 65, 75, 85, 75, 80],
+                    borderColor: '#ff9800'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        // Memory Formation Chart
+        const memoryData = [{
+            type: 'scatter3d',
+            x: Array.from({length: 50}, () => Math.random() * 100),
+            y: Array.from({length: 50}, () => Math.random() * 100),
+            z: Array.from({length: 50}, () => Math.random() * 100),
+            mode: 'markers',
+            marker: {
+                size: 8,
+                color: '#2196f3',
+                opacity: 0.8
+            }
+        }];
+
+        Plotly.newPlot('memoryFormationChart', memoryData, {
+            margin: {l: 0, r: 0, b: 0, t: 0},
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)'
+        });
+
+        // Attention Processing Chart
+        const attentionCtx = document.getElementById('attentionChart').getContext('2d');
+        new Chart(attentionCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Focus', 'Sustained', 'Divided', 'Selective', 'Alternating'],
+                datasets: [{
+                    label: 'Performance Metrics',
+                    data: [85, 75, 90, 80, 85],
+                    backgroundColor: 'rgba(33, 150, 243, 0.2)',
+                    borderColor: '#2196f3'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        // Decision Pathway Chart
+        const decisionData = {
+            type: 'sankey',
+            node: {
+                pad: 15,
+                thickness: 30,
+                line: { color: 'black', width: 0.5 },
+                label: ['Input', 'Processing', 'Analysis', 'Decision', 'Output'],
+                color: ['#2196f3', '#4caf50', '#ff9800', '#f44336', '#9c27b0']
+            },
+            link: {
+                source: [0, 0, 1, 2, 3],
+                target: [1, 2, 3, 4, 4],
+                value: [8, 4, 6, 5, 7]
+            }
+        };
+
+        Plotly.newPlot('decisionPathwayChart', [decisionData], {
+            margin: {l: 0, r: 0, b: 0, t: 0},
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)'
+        });
+    </script>
+</body>
+</html>
